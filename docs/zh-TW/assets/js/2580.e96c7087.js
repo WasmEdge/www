@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkbook)?globalThis.webpackChunkbook:globalThis.webpackChunkbook=[]).push([[2580],{2580(a,b,e){e.d(b,{createWardleyServices:()=>k.J});var k=e(40120);e(80184)}}]);

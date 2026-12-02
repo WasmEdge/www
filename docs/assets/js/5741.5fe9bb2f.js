@@ -1,0 +1,1 @@
+(Array.isArray(globalThis.webpackChunkbook)?globalThis.webpackChunkbook:globalThis.webpackChunkbook=[]).push([[5741],{45741(){}}]);

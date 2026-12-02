@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkbook)?globalThis.webpackChunkbook:globalThis.webpackChunkbook=[]).push([[4678],{24678(a,b,e){e.d(b,{createPieServices:()=>k.f});var k=e(48701);e(80184)}}]);

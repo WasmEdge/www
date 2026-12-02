@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkbook)?globalThis.webpackChunkbook:globalThis.webpackChunkbook=[]).push([[2194],{22194(a,e,b){b.d(e,{createTreemapServices:()=>k.d});var k=b(81048);b(80184)}}]);
