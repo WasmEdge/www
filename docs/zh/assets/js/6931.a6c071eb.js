@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkbook)?globalThis.webpackChunkbook:globalThis.webpackChunkbook=[]).push([[6931],{56931(a,b,k){k.d(b,{createRadarServices:()=>o.f});var o=k(97608);k(80184)}}]);

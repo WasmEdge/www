@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkbook)?globalThis.webpackChunkbook:globalThis.webpackChunkbook=[]).push([[8122],{38122(a,k,b){b.d(k,{createPacketServices:()=>e.$});var e=b(58484);b(80184)}}]);

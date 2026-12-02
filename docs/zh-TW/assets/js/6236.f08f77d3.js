@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkbook)?globalThis.webpackChunkbook:globalThis.webpackChunkbook=[]).push([[6236],{66236(a,b,e){e.d(b,{createCynefinServices:()=>k.t});var k=e(49760);e(80184)}}]);
