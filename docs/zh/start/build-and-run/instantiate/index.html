@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q77VSJHYQB"></script>
 <script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-Q77VSJHYQB",{})</script><link rel="stylesheet" href="/docs/zh/assets/css/styles.08f1068c.css">
-<script src="/docs/zh/assets/js/runtime~main.b13dc229.js" defer="defer"></script>
+<script src="/docs/zh/assets/js/runtime~main.6410a6d4.js" defer="defer"></script>
 <script src="/docs/zh/assets/js/main.0ba12e46.js" defer="defer"></script>
 </head>
 <body>
@@ -22,21 +22,13 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="options">Options<a href="#options" class="hash-link" aria-label="Options的直接链接" title="Options的直接链接" translate="no">​</a></h2>
 <p>The options of the <code>wasmedge instantiate</code> command are as follows.</p>
 <ol>
-<li class=""><code>-h|--help</code>: Show the help messages. Will ignore the other arguments below.</li>
+<li class=""><code>-h|--help</code>: Show command help and exit. Unknown options still cause an error.</li>
 <li class=""><em>(Optional)</em> <code>--log-level</code>: Set logging level. Valid values: <code>off</code>, <code>trace</code>, <code>debug</code>, <code>info</code>, <code>warning</code>, <code>error</code>, <code>fatal</code>. Default is <code>info</code>.</li>
 <li class=""><em>(Optional)</em> <code>--forbidden-plugin</code>: List of plugins to ignore.</li>
 <li class=""><em>(Optional)</em> <code>--module</code>: Register additional WASM modules for linking. Each module can be specified as <code>--module name:path</code>, where <code>name</code> is the module name to export and <code>path</code> is the WASM file path. This option can be repeated to register multiple modules.</li>
-<li class=""><em>(Optional)</em> <code>--dir</code>: Bind directories into WASI virtual filesystem.
-<ul>
-<li class="">Use <code>--dir guest_path:host_path</code> to bind the host path into the guest path in WASI virtual system.</li>
-</ul>
-</li>
-<li class=""><em>(Optional)</em> <code>--env</code>: Assign the environment variables in WASI.
-<ul>
-<li class="">Use <code>--env ENV_NAME=VALUE</code> to assign the environment variable.</li>
-</ul>
-</li>
+<li class=""><code>--dir</code> and <code>--env</code> are accepted by the parser. In WasmEdge 0.18.1, <code>instantiate</code> does not apply them to the WASI environment.</li>
 <li class=""><em>(Optional)</em> <code>--memory-page-limit</code>: Set the limitation of pages (as size of 64 KiB) in every memory instance.</li>
+<li class=""><em>(Optional)</em> <code>--table-size-limit ELEMENTS</code>: In upstream builds with <a href="https://github.com/WasmEdge/WasmEdge/pull/5584" target="_blank" rel="noopener noreferrer" class="">table limits</a>, cap the number of elements in each table (default 10,000,000).</li>
 <li class=""><em>(Optional)</em> WebAssembly proposals:
 <ul>
 <li class="">Use <code>--wasm-1</code> to set the environment as WASM 1.0 standard. This standard includes the following proposals:
@@ -82,12 +74,16 @@
 <li class="">Use <code>--disable-exception-handling</code> to disable the <a href="https://github.com/WebAssembly/exception-handling" target="_blank" rel="noopener noreferrer" class="">Exception Handling</a> proposal (Default <code>ON</code>).</li>
 <li class="">Use <code>--disable-memory64</code> to disable the <a href="https://github.com/WebAssembly/memory64" target="_blank" rel="noopener noreferrer" class="">Memory64</a> proposal (Default <code>ON</code>).</li>
 <li class="">Use <code>--enable-threads</code> to enable the <a href="https://github.com/webassembly/threads" target="_blank" rel="noopener noreferrer" class="">Threads</a> proposal (Default <code>OFF</code>).</li>
-<li class="">Use <code>--enable-wide-arithmetic</code> to enable the <a href="https://github.com/WebAssembly/wide-arithmetic" target="_blank" rel="noopener noreferrer" class="">Wide Arithmetic</a> proposal (Default <code>OFF</code>).</li>
-<li class="">Use <code>--enable-component</code> to enable the <a href="https://github.com/WebAssembly/component-model" target="_blank" rel="noopener noreferrer" class="">Component Model</a> proposal (Default <code>OFF</code>, loader phase only).</li>
+<li class="">Use <code>--enable-wide-arithmetic</code> to enable the <a class="" href="/docs/zh/start/wasmedge/extensions/wide-arithmetic">Wide Arithmetic</a> proposal in upstream development builds. WasmEdge 0.18.1 does not recognize this option.</li>
+<li class="">Use <code>--enable-component</code> to enable experimental <a href="https://github.com/WebAssembly/component-model" target="_blank" rel="noopener noreferrer" class="">Component Model</a> support (default <code>OFF</code>).</li>
 <li class="">Use <code>--enable-all</code> to enable ALL proposals above.</li>
 </ul>
 </li>
-<li class="">Input WASM file (<code>/path/to/wasm/file</code>).</li>
+<li class="">Input WASM file (<code>/path/to/wasm/file</code>).
+<ul>
+<li class="">In upstream development builds with the <a href="https://github.com/WasmEdge/WasmEdge/commit/c90782a9a297ea37e069aaf545569b67a6e4f940" target="_blank" rel="noopener noreferrer" class="">experimental WAT loader</a> enabled at build time (<code>WASMEDGE_BUILD_WAT=ON</code>), pass <code>--enable-wat</code> to read a core module in text format. WasmEdge 0.18.1 requires a binary input.</li>
+</ul>
+</li>
 </ol>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="example">Example<a href="#example" class="hash-link" aria-label="Example的直接链接" title="Example的直接链接" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="instantiating-a-self-contained-module">Instantiating a self-contained module<a href="#instantiating-a-self-contained-module" class="hash-link" aria-label="Instantiating a self-contained module的直接链接" title="Instantiating a self-contained module的直接链接" translate="no">​</a></h3>

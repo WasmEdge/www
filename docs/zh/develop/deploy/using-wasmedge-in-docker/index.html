@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q77VSJHYQB"></script>
 <script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-Q77VSJHYQB",{})</script><link rel="stylesheet" href="/docs/zh/assets/css/styles.08f1068c.css">
-<script src="/docs/zh/assets/js/runtime~main.b13dc229.js" defer="defer"></script>
+<script src="/docs/zh/assets/js/runtime~main.6410a6d4.js" defer="defer"></script>
 <script src="/docs/zh/assets/js/main.0ba12e46.js" defer="defer"></script>
 </head>
 <body>
@@ -26,7 +26,7 @@
 </ul>
 <p>However, this approach still requires starting up a Linux container. The containerized Linux OS, however slim, still takes 80% of the total image size. There is still a lot of room for optimization. The performance and security of this approach would not be as great as running WebAssembly applications directly in <a class="" href="/docs/zh/develop/deploy/oci-runtime/crun">crun</a> or in a <a class="" href="/docs/zh/develop/deploy/cri-runtime/containerd">containerd shim</a>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="wasmedge-dockerslim">WasmEdge DockerSlim<a href="#wasmedge-dockerslim" class="hash-link" aria-label="WasmEdge DockerSlim的直接链接" title="WasmEdge DockerSlim的直接链接" translate="no">​</a></h2>
-<p>The <code>wasmedge/slim:{version}</code> Docker images provide a slim WasmEdge images built with <a href="https://dockersl.im" target="_blank" rel="noopener noreferrer" class="">DockerSlim</a> every release.</p>
+<p>DockerSlim images are available for older WasmEdge releases. The latest stable tags are <a href="https://hub.docker.com/r/wasmedge/slim/tags" target="_blank" rel="noopener noreferrer" class=""><code>slim:0.13.5</code></a>, <a href="https://hub.docker.com/r/wasmedge/slim-runtime/tags" target="_blank" rel="noopener noreferrer" class=""><code>slim-runtime:0.13.5</code></a>, and <a href="https://hub.docker.com/r/wasmedge/slim-tf/tags" target="_blank" rel="noopener noreferrer" class=""><code>slim-tf:0.12.1</code></a>.</p>
 <ul>
 <li class="">Image <code>wasmedge/slim-runtime:{version}</code> includes only WasmEdge runtime with <code>wasmedge</code> command.</li>
 <li class="">Image <code>wasmedge/slim:{version}</code> includes the following command line utilities:
