@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q77VSJHYQB"></script>
 <script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-Q77VSJHYQB",{})</script><link rel="stylesheet" href="/docs/zh/assets/css/styles.08f1068c.css">
-<script src="/docs/zh/assets/js/runtime~main.b13dc229.js" defer="defer"></script>
+<script src="/docs/zh/assets/js/runtime~main.6410a6d4.js" defer="defer"></script>
 <script src="/docs/zh/assets/js/main.0ba12e46.js" defer="defer"></script>
 </head>
 <body>
@@ -18,11 +18,11 @@
 <p>安装完成后（请参阅<a class="" href="/docs/zh/start/install#install">安装指南</a>），用户可以执行 <code>wasmedge compile</code> 命令。</p>
 <p><code>wasmedge compile</code> 命令的用法如下：</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#403f53;--prism-background-color:#FBFBFB"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#403f53;background-color:#FBFBFB"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#403f53"><span class="token plain">$ wasmedge compile </span><span class="token parameter variable" style="color:rgb(201, 103, 101)">-h</span><span class="token plain"></span><br></div><div class="token-line" style="color:#403f53"><span class="token plain">USAGE</span><br></div><div class="token-line" style="color:#403f53"><span class="token plain">   wasmedge compile </span><span class="token punctuation" style="color:rgb(153, 76, 195)">[</span><span class="token plain">OPTIONS</span><span class="token punctuation" style="color:rgb(153, 76, 195)">]</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(153, 76, 195)">[</span><span class="token plain">--</span><span class="token punctuation" style="color:rgb(153, 76, 195)">]</span><span class="token plain"> WASM WASM_SO</span><br></div><div class="token-line" style="color:#403f53"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#403f53"><span class="token plain"></span><span class="token punctuation" style="color:rgb(153, 76, 195)">..</span><span class="token plain">.</span><br></div></code></pre></div></div>
-<p><code>wasmedge compile</code> 命令可将 WebAssembly 编译为本机机器码（即，AOT 编译器）。对于纯 WebAssembly，<code>wasmedge</code> 工具将以解释器模式执行 WASM。通过 <code>wasmedge compile</code> AOT 编译器编译后，<code>wasmedge</code> 工具可以以 AOT 模式执行 WASM，速度要快得多。</p>
+<p><code>wasmedge compile</code> 命令可将 WebAssembly 编译为本机机器码（即，AOT 编译器）。对于纯 WebAssembly，<code>wasmedge</code> 工具将以解释器模式执行 WASM。编译后，使用 <code>wasmedge --run-mode=aot</code> 运行生成的本机代码。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="选项">选项<a href="#选项" class="hash-link" aria-label="选项的直接链接" title="选项的直接链接" translate="no">​</a></h2>
 <p><code>wasmedge compile</code> 命令的选项如下。</p>
 <ol>
-<li class=""><code>-h|--help</code>：显示帮助信息。将忽略下面的其他参数。</li>
+<li class=""><code>-h|--help</code>：显示帮助信息并退出。未知选项仍会报错。</li>
 <li class="">（可选）<code>--dump</code>：将 LLVM IR 转储到 <code>wasm.ll</code> 和 <code>wasm-opt.ll</code>。</li>
 <li class="">（可选）<code>--interruptible</code>：生成支持可中断执行的二进制文件。
 <ul>
@@ -47,9 +47,9 @@
 <li class="">使用 <code>--disable-bulk-memory</code> 禁用<a href="https://github.com/WebAssembly/bulk-memory-operations" target="_blank" rel="noopener noreferrer" class="">批量内存操作</a> 提案（默认为 <code>ON</code>）。</li>
 <li class="">使用 <code>--disable-reference-types</code> 禁用<a href="https://github.com/WebAssembly/reference-types" target="_blank" rel="noopener noreferrer" class="">引用类型</a> 提案（默认为 <code>ON</code>）。</li>
 <li class="">使用 <code>--disable-simd</code> 禁用<a href="https://github.com/webassembly/simd" target="_blank" rel="noopener noreferrer" class="">固定宽度 SIMD</a> 提案（默认为 <code>ON</code>）。</li>
-<li class="">使用 <code>--enable-multi-memory</code> 启用<a href="https://github.com/WebAssembly/multi-memory" target="_blank" rel="noopener noreferrer" class="">多内存</a> 提案（默认为 <code>OFF</code>）。</li>
-<li class="">使用 <code>--enable-tail-call</code> 启用<a href="https://github.com/WebAssembly/tail-call" target="_blank" rel="noopener noreferrer" class="">尾调用</a> 提案（默认为 <code>OFF</code>）。</li>
-<li class="">使用 <code>--enable-extended-const</code> 启用<a href="https://github.com/WebAssembly/extended-const" target="_blank" rel="noopener noreferrer" class="">扩展常量表达式</a> 提案（默认为 <code>OFF</code>）。</li>
+<li class="">使用 <code>--disable-multi-memory</code> 禁用<a href="https://github.com/WebAssembly/multi-memory" target="_blank" rel="noopener noreferrer" class="">多内存</a> 提案（默认为 <code>ON</code>）。</li>
+<li class="">使用 <code>--disable-tail-call</code> 禁用<a href="https://github.com/WebAssembly/tail-call" target="_blank" rel="noopener noreferrer" class="">尾调用</a> 提案（默认为 <code>ON</code>）。</li>
+<li class="">使用 <code>--disable-extended-const</code> 禁用<a href="https://github.com/WebAssembly/extended-const" target="_blank" rel="noopener noreferrer" class="">扩展常量表达式</a> 提案（默认为 <code>ON</code>）。</li>
 <li class="">使用 <code>--enable-threads</code> 启用<a href="https://github.com/webassembly/threads" target="_blank" rel="noopener noreferrer" class="">线程</a> 提案（默认为 <code>OFF</code>）。</li>
 <li class="">使用 <code>--enable-all</code> 启用上述所有提案。</li>
 </ul>
@@ -60,7 +60,11 @@
 <li class="">默认值为 <code>2</code>，即 <code>O2</code>。</li>
 </ul>
 </li>
-<li class="">输入的 WASM 文件（<code>/path/to/wasm/file</code>）。</li>
+<li class="">输入的 WASM 文件（<code>/path/to/wasm/file</code>）。
+<ul>
+<li class="">启用<a href="https://github.com/WasmEdge/WasmEdge/commit/c90782a9a297ea37e069aaf545569b67a6e4f940" target="_blank" rel="noopener noreferrer" class="">实验性 WAT 加载器</a>（<code>WASMEDGE_BUILD_WAT=ON</code>）的上游开发版本可通过 <code>--enable-wat</code> 读取文本格式的核心模块。WasmEdge 0.18.1 需要二进制输入。</li>
+</ul>
+</li>
 <li class="">输出路径（<code>/path/to/output/file</code>）。
 <ul>
 <li class="">默认情况下，<code>wasmedge compile</code> 命令将输出<a href="#output-format-universal-wasm" class="">通用的 WASM 格式</a>。</li>
@@ -86,8 +90,7 @@
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#403f53;--prism-background-color:#FBFBFB"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#403f53;background-color:#FBFBFB"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#403f53"><span class="token number" style="color:rgb(170, 9, 130)">1346269</span><span class="token plain"></span><br></div><div class="token-line" style="color:#403f53"><span class="token plain" style="display:inline-block"></span><br></div><div class="token-line" style="color:#403f53"><span class="token plain">real    0m0.442s</span><br></div><div class="token-line" style="color:#403f53"><span class="token plain">user    0m0.427s</span><br></div><div class="token-line" style="color:#403f53"><span class="token plain">sys     0m0.012s</span><br></div></code></pre></div></div>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="输出格式通用-wasm">输出格式：通用 WASM<a href="#输出格式通用-wasm" class="hash-link" aria-label="输出格式：通用 WASM的直接链接" title="输出格式：通用 WASM的直接链接" translate="no">​</a></h2>
 <p>默认情况下，<code>wasmedge compile</code> AOT 编译器工具可以将 AOT 编译的本机二进制文件包装为原始 WASM 文件中的自定义部分。我们称其为通用 WASM 二进制格式。</p>
-<p>这个 AOT 编译的 WASM 文件与所有的 WebAssembly runtime 兼容。但是，当 WasmEdge runtime 执行此 WASM 文件时，WasmEdge 将从自定义部分提取本机二进制并以 AOT 模式执行它。</p>
-<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>备注</div><div class="admonitionContent_BuS1"><p>在 MacOS 平台上，通用 WASM 格式在执行时会产生 <code>bus error</code>。默认情况下，<code>wasmedge compile</code> 工具会以 <code>O2</code> 级别优化 WASM。我们正在尝试解决此问题。请使用共享库输出格式以暂时解决此问题。</p></div></div>
+<p>这个 AOT 编译的 WASM 文件与所有的 WebAssembly runtime 兼容。使用 <code>--run-mode=aot</code> 时，WasmEdge 会从自定义部分加载本机代码。默认的解释器模式执行原始 WASM 指令。</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#403f53;--prism-background-color:#FBFBFB"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#403f53;background-color:#FBFBFB"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#403f53"><span class="token plain">wasmedge compile app.wasm app_aot.wasm</span><br></div><div class="token-line" style="color:#403f53"><span class="token plain">wasmedge --run-mode</span><span class="token operator" style="color:rgb(12, 150, 155)">=</span><span class="token plain">aot app_aot.wasm</span><br></div></code></pre></div></div>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="输出格式共享库">输出格式：共享库<a href="#输出格式共享库" class="hash-link" aria-label="输出格式：共享库的直接链接" title="输出格式：共享库的直接链接" translate="no">​</a></h2>
 <p>用户可以为输出文件指定共享库扩展名（在 Linux 上为 <code>.so</code>，在 MacOS 上为 <code>.dylib</code>，在 Windows 上为 <code>.dll</code>），以生成共享库格式的输出。</p>

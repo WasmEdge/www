@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q77VSJHYQB"></script>
 <script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-Q77VSJHYQB",{})</script><link rel="stylesheet" href="/docs/zh/assets/css/styles.08f1068c.css">
-<script src="/docs/zh/assets/js/runtime~main.b13dc229.js" defer="defer"></script>
+<script src="/docs/zh/assets/js/runtime~main.6410a6d4.js" defer="defer"></script>
 <script src="/docs/zh/assets/js/main.0ba12e46.js" defer="defer"></script>
 </head>
 <body>
@@ -25,7 +25,7 @@
 </ul>
 <p>在此快速入门指南中，我们将介绍如何使用 Docker 命令运行 WASM 容器应用。如果你对如何从源代码构建、发布和组合 WASM 容器应用感兴趣，请查看<a class="" href="/docs/zh/start/build-and-run/docker_wasm">Docker + wasm 章节</a>。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="环境">环境<a href="#环境" class="hash-link" aria-label="环境的直接链接" title="环境的直接链接" translate="no">​</a></h2>
-<p>你必须安装 Docker Desktop 4.15+。确保在 Docker Desktop 中启用了 containerd 镜像存储功能。</p>
+<p>在 Docker Desktop 设置中启用 containerd 镜像存储，在 <strong>Beta features</strong> 下勾选 <strong>Enable Wasm</strong>，然后应用更改以安装 WasmEdge shim。Docker 已弃用此功能。详见 <a href="https://docs.docker.com/desktop/features/wasm/" target="_blank" rel="noopener noreferrer" class="">Docker 的 Wasm 工作负载说明</a>。</p>
 <p><img decoding="async" loading="lazy" alt="Docker config" src="/docs/zh/assets/images/docker_config-890db6e0357e96c3f39118d1a7bc843b.png" width="2260" height="922" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="运行独立的-wasm-应用">运行独立的 WASM 应用<a href="#运行独立的-wasm-应用" class="hash-link" aria-label="运行独立的 WASM 应用的直接链接" title="运行独立的 WASM 应用的直接链接" translate="no">​</a></h2>
 <p>Hello World 示例是一个独立的 Rust 应用程序。其源代码和构建说明在<a href="https://github.com/second-state/rust-examples/tree/main/hello" target="_blank" rel="noopener noreferrer" class="">此处</a>。</p>

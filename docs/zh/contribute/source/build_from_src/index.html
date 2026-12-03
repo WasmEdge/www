@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q77VSJHYQB"></script>
 <script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-Q77VSJHYQB",{})</script><link rel="stylesheet" href="/docs/zh/assets/css/styles.08f1068c.css">
-<script src="/docs/zh/assets/js/runtime~main.b13dc229.js" defer="defer"></script>
+<script src="/docs/zh/assets/js/runtime~main.6410a6d4.js" defer="defer"></script>
 <script src="/docs/zh/assets/js/main.0ba12e46.js" defer="defer"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
 <li class=""><a class="" href="/docs/zh/contribute/source/os/raspberrypi">Raspberry Pi</a></li>
 <li class=""><a class="" href="/docs/zh/contribute/source/os/s390x">S390x</a></li>
 </ul>
-<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>备注</div><div class="admonitionContent_BuS1"><p>If you just want the latest builds from the <code>HEAD</code> of the <code>master</code> branch, and do not want to build it yourself, you can download the release package directly from our Github Action&#x27;s CI artifact. <a href="https://github.com/WasmEdge/WasmEdge/actions/workflows/release.yml" target="_blank" rel="noopener noreferrer" class="">Here is an example</a>.</p></div></div>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>备注</div><div class="admonitionContent_BuS1"><p>For a development build, download the artifact for your platform from a successful <a href="https://github.com/WasmEdge/WasmEdge/actions/workflows/build.yml?query=branch%3Amaster" target="_blank" rel="noopener noreferrer" class="">Core workflow run on <code>master</code></a>.</p></div></div>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-will-be-built">What Will Be Built<a href="#what-will-be-built" class="hash-link" aria-label="What Will Be Built的直接链接" title="What Will Be Built的直接链接" translate="no">​</a></h2>
 <p>WasmEdge provides various tools for enabling different runtime environments for optimal performance. You can find that there are several wasmedge related tools:</p>
 <ol>
@@ -42,7 +42,7 @@
 <p><code>wasmedgec</code> is the ahead-of-time <code>WASM</code> compiler.</p>
 <ul>
 <li class=""><code>wasmedgec</code> compiles a general <code>WASM</code> file into a compiled <code>WASM</code> file.</li>
-<li class="">To disable building the ahead-of-time compiler only, you can set the CMake option <code>WASMEDGE_BUILD_AOT_RUNTIME</code> to <code>OFF</code>.</li>
+<li class="">Set <code>WASMEDGE_USE_LLVM=OFF</code> to omit <code>wasmedgec</code> and disable LLVM-based AOT and JIT compilation.</li>
 </ul>
 <div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>备注</div><div class="admonitionContent_BuS1"><p>The usage of <code>wasmedgec</code> is equal to <code>wasmedge compile</code>. We decide to deprecate <code>wasmedgec</code> in the future.</p></div></div>
 </li>
@@ -50,15 +50,8 @@
 <p><code>libwasmedge.so</code> is the WasmEdge C API shared library. (<code>libwasmedge.dylib</code> on MacOS and <code>wasmedge.dll</code> on Windows)</p>
 <ul>
 <li class=""><code>libwasmedge.so</code>, <code>libwasmedge.dylib</code>, or <code>wasmedge.dll</code> provides the C API for the ahead-of-time compiler and the WASM runtime.</li>
-<li class="">The APIs related to the ahead-of-time compiler will always fail if the CMake option <code>WASMEDGE_BUILD_AOT_RUNTIME</code> is set as <code>OFF</code>.</li>
-<li class="">To disable building just the shared library, you can set the CMake option <code>WASMEDGE_BUILD_SHARED_LIB</code> to <code>OFF</code>.</li>
-</ul>
-</li>
-<li class="">
-<p><code>ssvm-qitc</code> is for AI applications and supports the ONNC runtime for AI models in the ONNX format.</p>
-<ul>
-<li class="">If you want to try <code>ssvm-qitc</code>, please refer to <a href="https://github.com/ONNC/onnc-wasm" target="_blank" rel="noopener noreferrer" class="">ONNC-Wasm</a> project to set up the working environment and tryout several examples.</li>
-<li class="">And here is our <a href="https://www.youtube.com/watch?v=cbiPuHMS-iQ" target="_blank" rel="noopener noreferrer" class="">tutorial for ONNC-WASM project(YouTube Video)</a>.</li>
+<li class="">With <code>WASMEDGE_USE_LLVM=OFF</code>, <code>WasmEdge_CompilerCreate()</code> returns <code>NULL</code>.</li>
+<li class="">To omit the shared library, set <code>WASMEDGE_BUILD_SHARED_LIB=OFF</code> and either disable the tools or enable <code>WASMEDGE_LINK_TOOLS_STATIC</code>.</li>
 </ul>
 </li>
 </ol>
@@ -97,11 +90,11 @@
 </ul>
 </li>
 <li class=""><code>WASMEDGE_ENABLE_UB_SANITIZER</code>: enable the undefined behavior sanitizer. Default is <code>OFF</code>.</li>
-<li class=""><code>WASMEDGE_PLUGIN_WASI_NN_BACKEND</code>: build the WasmEdge WASI-NN plug-in (Linux platforms only). Default is empty.
+<li class=""><code>WASMEDGE_PLUGIN_WASI_NN_BACKEND</code>: build the WasmEdge WASI-NN plug-in with the selected backends. Supported platforms depend on the backend. Default is empty.
 <ul>
 <li class="">This option is useless if the option <code>WASMEDGE_BUILD_PLUGINS</code> is set as <code>OFF</code>.</li>
 <li class="">To build the WASI-NN plug-in with backend, please use <code>-DWASMEDGE_PLUGIN_WASI_NN_BACKEND=&lt;backend_name&gt;</code>.</li>
-<li class="">To build the WASI-NN plug-in with multiple backends, please use <code>-DWASMEDGE_PLUGIN_WASI_NN_BACKEND=&lt;backend_name1&gt;,&lt;backend_name2&gt;</code>.</li>
+<li class="">For multiple backends, pass a quoted CMake list, for example <code>-DWASMEDGE_PLUGIN_WASI_NN_BACKEND=&quot;GGML;Whisper&quot;</code>.</li>
 </ul>
 </li>
 <li class=""><code>WASMEDGE_PLUGIN_WASI_CRYPTO</code>: build the WasmEdge WASI-Crypto plug-in (Linux and MacOS platforms only). Default is <code>OFF</code>.
@@ -109,12 +102,7 @@
 <li class="">This option is useless if the option <code>WASMEDGE_BUILD_PLUGINS</code> is set as <code>OFF</code>.</li>
 </ul>
 </li>
-<li class=""><code>WASMEDGE_PLUGIN_WASI_LOGGING</code>: build the WasmEdge WASI-Logging plug-in (Linux and MacOS platforms only). Default is <code>ON</code>.
-<ul>
-<li class="">In WasmEdge <code>0.14.1</code>, the WASI-Logging plug-in is bundled into the WasmEdge library and will not generate the plug-in shared library target.</li>
-<li class="">This option is useless if the option <code>WASMEDGE_BUILD_PLUGINS</code> is set as <code>OFF</code>.</li>
-</ul>
-</li>
+<li class=""><code>WASMEDGE_PLUGIN_WASI_LOGGING</code>: reserved CMake option. WASI-Logging is built into the WasmEdge library.</li>
 <li class=""><code>WASMEDGE_PLUGIN_WASM_BPF</code>: build the WasmEdge wasm_bpf plugin (Linux platforms only). Default is <code>OFF</code>.
 <ul>
 <li class="">This option is useless if the option <code>WASMEDGE_BUILD_PLUGINS</code> is set as <code>OFF</code>.</li>

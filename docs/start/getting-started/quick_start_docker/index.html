@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q77VSJHYQB"></script>
 <script>function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-Q77VSJHYQB",{})</script><link rel="stylesheet" href="/docs/assets/css/styles.08f1068c.css">
-<script src="/docs/assets/js/runtime~main.111e48e6.js" defer="defer"></script>
+<script src="/docs/assets/js/runtime~main.d788e659.js" defer="defer"></script>
 <script src="/docs/assets/js/main.8c89263c.js" defer="defer"></script>
 </head>
 <body>
@@ -25,7 +25,7 @@
 </ul>
 <p>In this quick start guide, we cover how to run WASM container apps using Docker commands. If you are interested in how to build, publish, and compose WASM container apps from source code, check out the <a class="" href="/docs/start/build-and-run/docker_wasm">Docker + wasm chapter</a>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="prerequisite">Prerequisite<a href="#prerequisite" class="hash-link" aria-label="Direct link to Prerequisite" title="Direct link to Prerequisite" translate="no">​</a></h2>
-<p>You must have Docker Desktop 4.15+ installed. Make sure you have turned on the containerd image store feature in your Docker Desktop.</p>
+<p>In Docker Desktop settings, enable the containerd image store and <strong>Enable Wasm</strong> under <strong>Beta features</strong>, then apply the changes to install the WasmEdge shim. Docker has deprecated this feature. See <a href="https://docs.docker.com/desktop/features/wasm/" target="_blank" rel="noopener noreferrer" class="">Docker’s Wasm workload instructions</a>.</p>
 <p><img decoding="async" loading="lazy" alt="Docker config" src="/docs/assets/images/docker_config-890db6e0357e96c3f39118d1a7bc843b.png" width="2260" height="922" class="img_ev3q"></p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="run-a-standalone-wasm-app">Run a standalone WASM app<a href="#run-a-standalone-wasm-app" class="hash-link" aria-label="Direct link to Run a standalone WASM app" title="Direct link to Run a standalone WASM app" translate="no">​</a></h2>
 <p>The Hello world example is a standalone Rust application. Its source code and build instructions are available <a href="https://github.com/second-state/rust-examples/tree/main/hello" target="_blank" rel="noopener noreferrer" class="">here</a>.</p>
